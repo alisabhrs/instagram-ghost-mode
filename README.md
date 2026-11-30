@@ -88,7 +88,10 @@ There are no loading, error, long-answer or no-key states, because Ghost Mode do
 
 **Pick one piece of AI output you did not accept as-is. What did it give you, what did you change, and how did you know it needed changing?**
 
-_TODO: write this in your own words. Facts to use:_
-- _What the agent gave me: the first build (commit [7406f42](https://github.com/alisabhrs/instagram-ghost-mode/commit/7406f42)) only blocked likes, comments, follows and story replies, the same list as my wish sentence._
-- _What I changed: I had it also block reposts and unfollows (commit [cc619d6](https://github.com/alisabhrs/instagram-ghost-mode/commit/cc619d6))._
-- _How I knew: when I installed it and scrolled Instagram, I realized reposting and unfollowing are just as easy to do by accident, and an accidental unfollow is worse than an accidental like because the person can notice it. Then on edge://extensions the description still said "likes, comments, follows", because the agent changed the code but not `manifest.json`, so I had that fixed too (commit [c972860](https://github.com/alisabhrs/instagram-ghost-mode/commit/c972860))._
+**What the AI gave me:** the first version of Ghost Mode the agent built ([7406f42](https://github.com/alisabhrs/instagram-ghost-mode/commit/7406f42)) blocked likes, comments, follows and story replies, but you could still repost posts and unfollow people.
+
+**What I changed:** I had it block reposts and unfollows too ([cc619d6](https://github.com/alisabhrs/instagram-ghost-mode/commit/cc619d6)). Now the Repost button, the "Following" button and the "Unfollow" option in its menu don't do anything while Ghost Mode is on.
+
+**How I knew it needed changing:** after trying it out, I realized those are accidents too. If I'm lurking on someone's page and accidentally unfollow someone I actually know, it's weird, and I'd have to follow them again later. Same thing with reposting something by accident. The whole point of Ghost Mode is that you can look without leaving a trace, so it had to block those too. When I reloaded it, the extensions page still described the old version ("likes, comments, follows") because only the code had changed and not `manifest.json`, so I had that fixed as well ([c972860](https://github.com/alisabhrs/instagram-ghost-mode/commit/c972860)).
+
+**Another idea I didn't take:** when I was first planning this, an AI suggested a confirmation pop-up ("Are you sure?") before following or unfollowing someone. I didn't want that, because a pop-up is easy to click through without thinking. Instead, Ghost Mode blocks those actions completely, and I can add trusted accounts (and remove them) for the people I still want to like, comment on and follow.
