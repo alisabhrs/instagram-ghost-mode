@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Ghost Mode",
+  "version": "1.0",
+  "description": "A mode for Instagram that blocks accidental likes, comments, follows, and story replies and reactions.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ghost Mode"
+  },
+  "permissions": ["storage"]
+}
