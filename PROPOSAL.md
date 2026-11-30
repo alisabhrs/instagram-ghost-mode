@@ -6,7 +6,7 @@ I wish my browser would let me switch on a mode that blocks likes, comments, fol
 
 ## What I am building
 
-A Chrome extension with one switch: **Ghost Mode**. When it's on and I'm on instagram.com, I can scroll, watch stories and look at profiles, but I can't accidentally like, comment, follow, or reply to or react to a story. "Suggested for you" accounts are hidden too, so I don't follow a stranger by mistake. A small banner at the top of the page shows that the mode is on, so Instagram doesn't look broken.
+A Chrome extension with one switch: **Ghost Mode**. When it's on and I'm on instagram.com, I can scroll, watch stories and look at profiles, but I can't accidentally like, comment, repost, follow or unfollow someone, or reply to or react to a story. "Suggested for you" accounts are hidden too, so I don't follow a stranger by mistake. A small banner at the top of the page shows that the mode is on, so Instagram doesn't look broken.
 
 I can also add **trusted accounts** (for example my best friend). On a trusted account's profile page, the mode pauses so I can like and comment like normal.
 
@@ -44,17 +44,18 @@ It doesn't call a model. Everything happens in the page, so there's no API key, 
 1. **One switch:** turn Ghost Mode on or off from the popup. It remembers my choice.
 2. **No accidental likes:** blocks the heart button and double-tap to like on posts, reels and comments.
 3. **No accidental comments:** hides the comment boxes.
-4. **No accidental follows:** blocks Follow buttons and hides "Suggested for you".
-5. **No accidental story replies or reactions:** hides the story reply box, story likes and quick reactions.
-6. **Trusted accounts:** pauses the mode on profiles I choose.
-7. **Banner:** always shows when the mode is on or paused.
+4. **No accidental follows or unfollows:** blocks Follow buttons, hides "Suggested for you", and blocks the "Following" button and the "Unfollow" button in its menu.
+5. **No accidental reposts:** blocks the Repost button on posts and reels.
+6. **No accidental story replies or reactions:** hides the story reply box, story likes and quick reactions.
+7. **Trusted accounts:** pauses the mode on profiles I choose.
+8. **Banner:** always shows when the mode is on or paused.
 
 ## States and their tests
 
 | State | What it looks like | Test |
 |---|---|---|
 | **Empty** | Right after installing: the popup shows the switch set to **Off**, an empty **Trusted accounts** box with "e.g. bestfriend.123" in grey, and "No trusted accounts yet." Instagram looks completely normal, with no banner. | Install from the repo with Load unpacked and open instagram.com. Click the icon. I should see the switch Off and "No trusted accounts yet." Like a post: it should work like normal (then unlike it). |
-| **In use** | Switch **On**: the banner "👻 Ghost Mode is on" shows at the top of Instagram. Clicking a heart or double-tapping a photo does nothing and shows "Blocked by Ghost Mode". Comment boxes, Follow buttons, "Suggested for you", story reply boxes and reactions are gone. | Turn the switch on. I should see the banner right away without refreshing. Double-tap a photo in the feed: no like, and the "Blocked" message. Scroll down until new posts load: their hearts should be blocked too. Open a stranger's profile: no Follow button. Open a story: no reply box or reactions. Refresh the page: the mode should still be on. Turn it off: everything comes back. |
+| **In use** | Switch **On**: the banner "👻 Ghost Mode is on" shows at the top of Instagram. Clicking a heart or double-tapping a photo does nothing and shows "Blocked by Ghost Mode". Comment boxes, Follow buttons, "Suggested for you", story reply boxes and reactions are gone. Repost, "Following" and "Unfollow" buttons are faded and do nothing. | Turn the switch on. I should see the banner right away without refreshing. Double-tap a photo in the feed: no like, and the "Blocked" message. Scroll down until new posts load: their hearts should be blocked too. Open a stranger's profile: no Follow button. Open the profile of someone I follow and click **Following**: nothing opens, so I can't unfollow. Click the Repost button on a post: nothing is reposted. Open a story: no reply box or reactions. Refresh the page: the mode should still be on. Turn it off: everything comes back. |
 | **Trusted account** | On a trusted account's profile page, the banner says "Paused on @username" and liking works there. | Add my friend's username. Open their profile: the banner should say "Paused on @username" and I can like their post. Go back to the feed: the mode should be on again. |
 | **Page where it can't run** | On any site that isn't instagram.com (or a Chrome page like `chrome://extensions`), the popup says "Ghost Mode only works on instagram.com", and the switch still works for next time. | Open google.com and click the icon. I should see "Ghost Mode only works on instagram.com". Open `chrome://extensions` and click the icon: same message, no errors. |
 | **Invalid input** | The trusted accounts box refuses: an empty name ("Type a username first"), a name with spaces or symbols other than `.` and `_` ("Usernames can only have letters, numbers, . and _"), more than 30 characters ("Usernames are 30 characters or less"), or a name already on the list ("@username is already trusted"). A leading `@` is removed. | Click **Add** with an empty box: I should see "Type a username first" and nothing added. Type "best friend!": I should see the letters-and-numbers message. Paste 31 letters: I should see the 30 characters message. Add "@zea" twice: the first adds "zea", the second says it's already trusted. |

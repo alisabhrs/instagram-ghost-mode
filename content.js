@@ -1,5 +1,5 @@
 // Ghost Mode: runs on instagram.com.
-// When the mode is on, it marks like, comment, follow and story reply buttons
+// When the mode is on, it marks like, comment, repost, follow, unfollow and story reply buttons
 // and blocks clicks on them. Buttons are found by their labels and text
 // ("Like", "Follow", "Add a comment…"), not by Instagram's class names,
 // because Instagram changes its class names often.
@@ -39,7 +39,11 @@ function isActive() {
 // ---------- Finding the buttons ----------
 
 const LIKE_LABELS = ["Like", "Unlike"];
-const FOLLOW_TEXTS = ["follow", "follow back"];
+const REPOST_LABELS = ["Repost", "Reposted", "Remove repost"];
+// "Following" and "Requested" open the menu where you unfollow or cancel a request,
+// and "Unfollow" is the button inside that menu.
+const FOLLOW_TEXTS = ["follow", "follow back", "following", "requested", "unfollow"];
+const REPOST_TEXTS = ["repost", "remove repost"];
 
 function buttonFor(el) {
   return el.closest('button, [role="button"], a') || el.parentElement;
@@ -57,6 +61,7 @@ function scan(root = document.body) {
     const label = svg.getAttribute("aria-label");
     if (LIKE_LABELS.includes(label)) mark(buttonFor(svg), "like");
     if (label === "Comment") mark(buttonFor(svg), "comment");
+    if (REPOST_LABELS.includes(label)) mark(buttonFor(svg), "repost");
   });
 
   // Comment boxes, and the form around them.
@@ -71,10 +76,11 @@ function scan(root = document.body) {
     )
     .forEach((box) => mark(box.closest("form") || box, "story-reply"));
 
-  // Follow buttons: any button whose whole text is "Follow" or "Follow back".
-  root.querySelectorAll('button, [role="button"]').forEach((btn) => {
+  // Follow, Following, Unfollow and Repost buttons and menu items, found by their whole text.
+  root.querySelectorAll('button, [role="button"], [role="menuitem"]').forEach((btn) => {
     const text = btn.textContent.trim().toLowerCase();
     if (FOLLOW_TEXTS.includes(text)) mark(btn, "follow");
+    if (REPOST_TEXTS.includes(text)) mark(btn, "repost");
   });
 
   // "Suggested for you" sections. Climb a few levels from the heading to the
@@ -101,13 +107,15 @@ function blockedTarget(target) {
   // Check marked elements, and also check on the spot in case the page just changed.
   const marked = target.closest("[data-ghost]");
   if (marked) return marked;
-  const svgBtn = target.closest('button, [role="button"]');
+  const svgBtn = target.closest('button, [role="button"], [role="menuitem"]');
   if (svgBtn) {
     const svg = svgBtn.querySelector("svg[aria-label]");
     const label = svg && svg.getAttribute("aria-label");
     if (LIKE_LABELS.includes(label)) return svgBtn;
     if (label === "Comment") return svgBtn;
-    if (FOLLOW_TEXTS.includes(svgBtn.textContent.trim().toLowerCase())) return svgBtn;
+    if (REPOST_LABELS.includes(label)) return svgBtn;
+    const text = svgBtn.textContent.trim().toLowerCase();
+    if (FOLLOW_TEXTS.includes(text) || REPOST_TEXTS.includes(text)) return svgBtn;
   }
   return null;
 }

@@ -4,6 +4,7 @@
 /* Buttons that are blocked stay visible but faded, so the page layout doesn't jump. */
 html.ghost-on [data-ghost="like"],
 html.ghost-on [data-ghost="comment"],
+html.ghost-on [data-ghost="repost"],
 html.ghost-on [data-ghost="follow"] {
   opacity: 0.3 !important;
   cursor: not-allowed !important;

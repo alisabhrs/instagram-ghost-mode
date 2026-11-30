@@ -1,6 +1,6 @@
 # Ghost Mode — Instructions for Coding Agents
 
-Ghost Mode is a Chrome extension (Manifest V3) that blocks accidental likes, comments, follows, and story replies and reactions on instagram.com. `PROPOSAL.md` is the plan; read it before changing anything.
+Ghost Mode is a Chrome extension (Manifest V3) that blocks accidental likes, comments, reposts, follows, unfollows, and story replies and reactions on instagram.com. `PROPOSAL.md` is the plan; read it before changing anything.
 
 ## Rules
 
@@ -19,7 +19,7 @@ Ghost Mode is a Chrome extension (Manifest V3) that blocks accidental likes, com
 | File | What it does |
 |---|---|
 | `manifest.json` | Names the extension, the popup, the content script, and the `storage` permission. |
-| `content.js` | Runs on instagram.com. Finds and marks like, comment, follow, story reply and "Suggested for you" elements; blocks clicks, double-clicks and Enter on them; shows the banner and the "Blocked" message; pauses on trusted profiles. |
+| `content.js` | Runs on instagram.com. Finds and marks like, comment, repost, follow, unfollow, story reply and "Suggested for you" elements; blocks clicks, double-clicks and Enter on them; shows the banner and the "Blocked" message; pauses on trusted profiles. |
 | `content.css` | Fades blocked buttons, hides comment and reply boxes and suggestions, and styles the banner and message. Only applies while `<html>` has the `ghost-on` class. |
 | `popup.html` / `popup.js` | The on/off switch, the "only works on instagram.com" notice, and the trusted accounts list with its checks. |
 | `index.html` | The project page on GitHub Pages: what it does and how to install it. |

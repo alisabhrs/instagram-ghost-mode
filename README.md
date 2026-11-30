@@ -1,6 +1,6 @@
 # 👻 Ghost Mode
 
-**Scroll Instagram without accidentally liking, commenting, following, or replying to a story.**
+**Scroll Instagram without accidentally liking, commenting, reposting, following or unfollowing, or replying to a story.**
 
 Live page: https://alisabhrs.github.io/mini-project-4/
 
@@ -10,7 +10,8 @@ Ghost Mode is a Chrome extension with one switch. When it's on and you're on ins
 
 - **No accidental likes:** heart buttons are blocked, and so is double-clicking a photo to like it.
 - **No accidental comments:** comment boxes are hidden.
-- **No accidental follows:** Follow buttons are blocked and "Suggested for you" is hidden.
+- **No accidental follows or unfollows:** Follow buttons are blocked, "Suggested for you" is hidden, and the "Following" and "Unfollow" buttons are blocked.
+- **No accidental reposts:** the Repost button is blocked.
 - **No accidental story replies or reactions:** the story reply box is hidden, and story hearts are blocked.
 
 A banner at the top says "👻 Ghost Mode is on", so Instagram doesn't look broken, and blocked clicks show "Blocked by Ghost Mode".
@@ -44,6 +45,8 @@ I ran each test on a copy installed from this repo with **Load unpacked**.
 | | Double-clicked a photo in the feed, and clicked a heart. | No like, and "Blocked by Ghost Mode". | _TODO_ |
 | | Scrolled until new posts loaded and clicked a heart. | Blocked too. | _TODO_ |
 | | Opened a stranger's profile. | Follow button faded and blocked. | _TODO_ |
+| | Opened the profile of someone I follow and clicked **Following**. | Nothing opens, so I can't unfollow. | _TODO_ |
+| | Clicked the Repost button on a post. | Nothing is reposted, and "Blocked by Ghost Mode". | _TODO_ |
 | | Opened a story. | No reply box, story heart blocked. | _TODO_ |
 | | Refreshed the page, then turned the switch off. | Still on after refresh; everything comes back when off. | _TODO_ |
 | **Trusted account** | Added my friend's username and opened their profile, then went back to the feed. | "⏸ Paused on @username" and liking works on their profile; on again in the feed. | _TODO_ |
