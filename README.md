@@ -34,11 +34,19 @@ Nothing is sent anywhere. It doesn't call a model, doesn't need a key, and only 
 
 ## Install
 
-1. Download this repo: click **Code → Download ZIP** and unzip it (or clone it).
-2. In Chrome, go to `chrome://extensions` (in Edge, `edge://extensions`).
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and choose the unzipped `instagram-ghost-mode-main` folder (the one with `manifest.json` in it).
-5. Pin Ghost Mode from the puzzle-piece menu, open instagram.com, click the 👻 icon, and turn it on.
+Never installed an extension this way before? It takes about two minutes. "Load unpacked" just means installing an extension from a folder on your computer instead of from the Chrome Web Store.
+
+1. **Download it.** Click the green **Code** button at the top of this page, then **Download ZIP**.
+2. **Unzip it.** On Windows, right-click the ZIP and choose **Extract All**. On a Mac, double-click the ZIP.
+3. **Open your extensions page.** Type `chrome://extensions` in Chrome's address bar (or `edge://extensions` in Edge) and press Enter.
+4. **Turn on Developer mode.** It's a switch in the **top right** in Chrome, and at the **bottom left** in Edge. New buttons appear once it's on.
+5. **Click Load unpacked** and pick the **`instagram-ghost-mode-main`** folder.
+   - **Pick the folder that has `manifest.json` directly inside it.** On Windows, Extract All often makes a folder inside a folder with the same name (`instagram-ghost-mode-main\instagram-ghost-mode-main`). Open the first one and pick the one inside.
+   - If you see **"Manifest file is missing or unreadable"**, you picked the outer folder. Click Load unpacked again and go one folder deeper.
+6. **Pin it.** Click the **puzzle-piece** icon in the toolbar and click the pin (or the eye in Edge) next to Ghost Mode.
+7. **Turn it on.** Open instagram.com, click the Ghost Mode icon, and flip the switch. You should see "👻 Ghost Mode is on" at the top of Instagram.
+
+**Keep the unzipped folder.** Chrome runs the extension from it, so if you delete or move it, Ghost Mode stops working.
 
 ## Tests
 
