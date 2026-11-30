@@ -4,6 +4,12 @@
 
 Live page: https://alisabhrs.github.io/mini-project-4/
 
+## Who it's for
+
+> I wish my browser would let me switch on a mode that blocks likes, comments, follows, and story replies and reactions when I am on Instagram.
+
+**Alisa (me)**, and anyone who scrolls Instagram on a laptop. I've double-tapped old photos by accident and hit Follow on suggested accounts I didn't mean to. Unliking doesn't help, because the person may already have gotten the notification. **Zea** did the user test.
+
 ## What it does
 
 Ghost Mode is a Chrome extension with one switch. When it's on and you're on instagram.com, you can still scroll, watch stories and look at profiles, but:
@@ -64,6 +70,11 @@ _TODO: Who tested it (Zea), what I asked her to do, what she did and said, and w
 
 The change that came out of it: _TODO: link to the commit_
 
-## _TODO: the required question_
+## Required question
 
-_TODO_
+**Pick one piece of AI output you did not accept as-is. What did it give you, what did you change, and how did you know it needed changing?**
+
+_TODO: write this in your own words. Facts to use:_
+- _What the agent gave me: the first build (commit [7406f42](https://github.com/alisabhrs/mini-project-4/commit/7406f42)) only blocked likes, comments, follows and story replies, the same list as my wish sentence._
+- _What I changed: I had it also block reposts and unfollows (commit [cc619d6](https://github.com/alisabhrs/mini-project-4/commit/cc619d6))._
+- _How I knew: when I installed it and scrolled Instagram, I realized reposting and unfollowing are just as easy to do by accident, and an accidental unfollow is worse than an accidental like because the person can notice it. Then on edge://extensions the description still said "likes, comments, follows", because the agent changed the code but not `manifest.json`, so I had that fixed too (commit [c972860](https://github.com/alisabhrs/mini-project-4/commit/c972860))._

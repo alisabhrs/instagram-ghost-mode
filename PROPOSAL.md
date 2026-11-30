@@ -1,10 +1,8 @@
 # PROPOSAL: Ghost Mode
 
-## The idea
+## What I am building
 
 I wish my browser would let me switch on a mode that blocks likes, comments, follows, and story replies and reactions when I am on Instagram.
-
-## What I am building
 
 A Chrome extension with one switch: **Ghost Mode**. When it's on and I'm on instagram.com, I can scroll, watch stories and look at profiles, but I can't accidentally like, comment, repost, follow or unfollow someone, or reply to or react to a story. "Suggested for you" accounts are hidden too, so I don't follow a stranger by mistake. A small banner at the top of the page shows that the mode is on, so Instagram doesn't look broken.
 
@@ -18,7 +16,7 @@ It doesn't call a model. Everything happens in the page, so there's no API key, 
 
 **Zea** will do the user test.
 
-## Pages it runs on and why
+## Where it runs
 
 - **`https://www.instagram.com/*` only.** That's the only place the problem happens, so the content script only runs there. It doesn't need to read any other site.
 - **Permissions:** only `storage`, to remember whether the mode is on and my trusted accounts. No `tabs`, no `host_permissions` for other sites, and no access to my Instagram data. It only hides and blocks buttons on the page.
@@ -33,7 +31,7 @@ It doesn't call a model. Everything happens in the page, so there's no API key, 
 5. (Optional) Type a username under **Trusted accounts** and click **Add**. On that account's profile page, the mode pauses and the banner says "Paused on @username".
 6. Turn the switch off to use Instagram normally again.
 
-## Data
+## What it does with that
 
 - **Whether the mode is on** and the **trusted accounts list** are saved with `chrome.storage.sync`, so they stay after I close the tab or restart Chrome.
 - Nothing is sent anywhere. The extension doesn't read my messages, posts or followers.
@@ -41,14 +39,11 @@ It doesn't call a model. Everything happens in the page, so there's no API key, 
 
 ## Features
 
-1. **One switch:** turn Ghost Mode on or off from the popup. It remembers my choice.
-2. **No accidental likes:** blocks the heart button and double-tap to like on posts, reels and comments.
-3. **No accidental comments:** hides the comment boxes.
-4. **No accidental follows or unfollows:** blocks Follow buttons, hides "Suggested for you", and blocks the "Following" button and the "Unfollow" button in its menu.
-5. **No accidental reposts:** blocks the Repost button on posts and reels.
-6. **No accidental story replies or reactions:** hides the story reply box, story likes and quick reactions.
-7. **Trusted accounts:** pauses the mode on profiles I choose.
-8. **Banner:** always shows when the mode is on or paused.
+1. **One switch that remembers:** turn Ghost Mode on or off from the popup, and it stays that way after I refresh or restart Chrome. A banner shows when it's on.
+2. **No accidental likes, comments or reposts:** blocks the heart button and double-tap to like, hides comment boxes, and blocks the Repost button.
+3. **No accidental follows or unfollows:** blocks Follow, "Following" and "Unfollow" buttons, and hides "Suggested for you".
+4. **No accidental story replies or reactions:** hides the story reply box and blocks story likes and quick reactions.
+5. **Trusted accounts:** pauses the mode on the profiles of people I choose, so I can still like my friends' posts.
 
 ## States and their tests
 
