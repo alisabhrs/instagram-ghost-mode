@@ -50,33 +50,39 @@ Never installed an extension this way before? It takes about two minutes. "Load 
 
 ## Tests
 
-I ran each test on a copy installed from this repo with **Load unpacked**.
+I removed the copy I built from, downloaded this repo as a ZIP, installed it with **Load unpacked**, and ran each test on that copy in **Microsoft Edge**. Zea ran it in **Chrome** during the user test.
 
 | State | What I did | What I should see | What happened |
 |---|---|---|---|
-| **Empty** | Installed from the repo, opened instagram.com, clicked the icon. Liked a post, then unliked it. | Switch Off, "No trusted accounts yet.", no banner, liking works like normal. | _TODO_ |
-| **In use** | Turned the switch on. | The banner "👻 Ghost Mode is on" shows right away without refreshing. | _TODO_ |
-| | Double-clicked a photo in the feed, and clicked a heart. | No like, and "Blocked by Ghost Mode". | _TODO_ |
-| | Scrolled until new posts loaded and clicked a heart. | Blocked too. | _TODO_ |
-| | Opened a stranger's profile. | Follow button faded and blocked. | _TODO_ |
-| | Opened the profile of someone I follow and clicked **Following**. | Nothing opens, so I can't unfollow. | _TODO_ |
-| | Clicked the Repost button on a post. | Nothing is reposted, and "Blocked by Ghost Mode". | _TODO_ |
-| | Opened a story. | No reply box, story heart blocked. | _TODO_ |
-| | Refreshed the page, then turned the switch off. | Still on after refresh; everything comes back when off. | _TODO_ |
-| **Trusted account** | Added my friend's username and opened their profile, then went back to the feed. | "⏸ Paused on @username" and liking works on their profile; on again in the feed. | _TODO_ |
-| **Page where it can't run** | Opened google.com and clicked the icon, then `chrome://extensions`. | "Ghost Mode only works on instagram.com. Your switch is saved for next time." No errors. | _TODO_ |
-| **Invalid input** | Clicked **Add** with an empty box. | "Type a username first", nothing added. | _TODO_ |
-| | Typed "best friend!". | "Usernames can only have letters, numbers, . and _" | _TODO_ |
-| | Pasted 31 letters. | "Usernames are 30 characters or less" | _TODO_ |
-| | Added "@zea" twice. | First adds "@zea"; second says "@zea is already trusted". | _TODO_ |
+| **Empty** | Installed from the repo, opened instagram.com, clicked the icon. Liked a post, then unliked it. | Switch Off, "No trusted accounts yet.", no banner, liking works like normal. | ✅ Worked as described. |
+| **In use** | Turned the switch on. | The banner "👻 Ghost Mode is on" shows right away without refreshing. | ✅ Worked as described. |
+| | Double-clicked a photo in the feed, and clicked a heart. | No like, and "Blocked by Ghost Mode". | ✅ Worked as described. |
+| | Scrolled until new posts loaded and clicked a heart. | Blocked too. | ✅ Worked as described. |
+| | Opened a stranger's profile. | Follow button faded and blocked. | ✅ Worked as described. |
+| | Opened the profile of someone I follow and clicked **Following**. | Nothing opens, so I can't unfollow. | ✅ Worked as described. |
+| | Clicked the Repost button on a post. | Nothing is reposted, and "Blocked by Ghost Mode". | ✅ Worked as described. |
+| | Opened a story. | No reply box, story heart blocked. | ✅ Worked as described. |
+| | Refreshed the page, then turned the switch off. | Still on after refresh; everything comes back when off. | ✅ Worked as described. |
+| **Trusted account** | Added my friend's username and opened their profile, then went back to the feed. | "⏸ Paused on @username" and liking works on their profile; on again in the feed. | ✅ Worked as described. |
+| **Page where it can't run** | Opened google.com and clicked the icon, then `chrome://extensions`. | "Ghost Mode only works on instagram.com. Your switch is saved for next time." No errors. | ✅ Worked as described. |
+| **Invalid input** | Clicked **Add** with an empty box. | "Type a username first", nothing added. | ✅ Worked as described. |
+| | Typed "best friend!". | "Usernames can only have letters, numbers, . and _" | ✅ Worked as described. |
+| | Pasted 31 letters. | "Usernames are 30 characters or less" | ✅ Worked as described. |
+| | Added "@zea" twice. | First adds "@zea"; second says "@zea is already trusted". | ✅ Worked as described. |
 
 There are no loading, error, long-answer or no-key states, because Ghost Mode doesn't call a model and nobody brings a key.
 
 ## User test
 
-_TODO: Who tested it (Zea), what I asked her to do, what she did and said, and what I changed because of it._
+**Who:** Zea, a friend who scrolls Instagram on her laptop.
 
-The change that came out of it: _TODO: link to the commit_
+**What she tried:** she installed Ghost Mode from this repo herself in **Chrome**, following the README, while I watched without helping. Then she turned it on and used Instagram with it.
+
+**Where she got stuck:** installing it. It was her first time installing an extension with **Load unpacked**, and the steps assumed she already knew how. Once it was installed, everything worked for her.
+
+**What I changed:** I rewrote the install steps in this README and on the live page for someone who has never done it. They now explain what "Load unpacked" means, where the Developer mode switch is in Chrome (top right) and in Edge (bottom left), which folder to pick (the one with `manifest.json` directly inside, since Windows often makes a folder inside a folder), what the "Manifest file is missing" error means, and to keep the unzipped folder.
+
+**Commit:** [7178375 — Make the install steps easier for first-timers](https://github.com/alisabhrs/instagram-ghost-mode/commit/7178375fa6267cd9670a6ab6e187ed9b745b8bc1)
 
 ## Required question
 
