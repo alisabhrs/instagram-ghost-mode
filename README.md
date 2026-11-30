@@ -1,0 +1,66 @@
+# 👻 Ghost Mode
+
+**Scroll Instagram without accidentally liking, commenting, following, or replying to a story.**
+
+Live page: https://alisabhrs.github.io/mini-project-4/
+
+## What it does
+
+Ghost Mode is a Chrome extension with one switch. When it's on and you're on instagram.com, you can still scroll, watch stories and look at profiles, but:
+
+- **No accidental likes:** heart buttons are blocked, and so is double-clicking a photo to like it.
+- **No accidental comments:** comment boxes are hidden.
+- **No accidental follows:** Follow buttons are blocked and "Suggested for you" is hidden.
+- **No accidental story replies or reactions:** the story reply box is hidden, and story hearts are blocked.
+
+A banner at the top says "👻 Ghost Mode is on", so Instagram doesn't look broken, and blocked clicks show "Blocked by Ghost Mode".
+
+**Trusted accounts:** add a friend's username in the popup, and Ghost Mode pauses on their profile so you can like and comment like normal.
+
+Nothing is sent anywhere. It doesn't call a model, doesn't need a key, and only saves your switch and trusted accounts in Chrome.
+
+## Pages it runs on and why
+
+- **`https://www.instagram.com/*` only.** That's the only place the problem happens, so the content script doesn't run anywhere else and can't read any other site.
+- **Permission:** only `storage`, to remember whether Ghost Mode is on and your trusted accounts.
+- It works on Instagram's desktop website. It can't change the Instagram phone app.
+
+## Install
+
+1. Download this repo: click **Code → Download ZIP** and unzip it (or clone it).
+2. In Chrome, go to `chrome://extensions` (in Edge, `edge://extensions`).
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the unzipped `mini-project-4-main` folder (the one with `manifest.json` in it).
+5. Pin Ghost Mode from the puzzle-piece menu, open instagram.com, click the 👻 icon, and turn it on.
+
+## Tests
+
+I ran each test on a copy installed from this repo with **Load unpacked**.
+
+| State | What I did | What I should see | What happened |
+|---|---|---|---|
+| **Empty** | Installed from the repo, opened instagram.com, clicked the icon. Liked a post, then unliked it. | Switch Off, "No trusted accounts yet.", no banner, liking works like normal. | _TODO_ |
+| **In use** | Turned the switch on. | The banner "👻 Ghost Mode is on" shows right away without refreshing. | _TODO_ |
+| | Double-clicked a photo in the feed, and clicked a heart. | No like, and "Blocked by Ghost Mode". | _TODO_ |
+| | Scrolled until new posts loaded and clicked a heart. | Blocked too. | _TODO_ |
+| | Opened a stranger's profile. | Follow button faded and blocked. | _TODO_ |
+| | Opened a story. | No reply box, story heart blocked. | _TODO_ |
+| | Refreshed the page, then turned the switch off. | Still on after refresh; everything comes back when off. | _TODO_ |
+| **Trusted account** | Added my friend's username and opened their profile, then went back to the feed. | "⏸ Paused on @username" and liking works on their profile; on again in the feed. | _TODO_ |
+| **Page where it can't run** | Opened google.com and clicked the icon, then `chrome://extensions`. | "Ghost Mode only works on instagram.com. Your switch is saved for next time." No errors. | _TODO_ |
+| **Invalid input** | Clicked **Add** with an empty box. | "Type a username first", nothing added. | _TODO_ |
+| | Typed "best friend!". | "Usernames can only have letters, numbers, . and _" | _TODO_ |
+| | Pasted 31 letters. | "Usernames are 30 characters or less" | _TODO_ |
+| | Added "@zea" twice. | First adds "@zea"; second says "@zea is already trusted". | _TODO_ |
+
+There are no loading, error, long-answer or no-key states, because Ghost Mode doesn't call a model and nobody brings a key.
+
+## User test
+
+_TODO: Who tested it (Zea), what I asked her to do, what she did and said, and what I changed because of it._
+
+The change that came out of it: _TODO: link to the commit_
+
+## _TODO: the required question_
+
+_TODO_
