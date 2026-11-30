@@ -2,7 +2,7 @@
 
 **Scroll Instagram without accidentally liking, commenting, reposting, following or unfollowing, or replying to a story.**
 
-Live page: https://alisabhrs.github.io/mini-project-4/
+Live page: https://alisabhrs.github.io/instagram-ghost-mode/
 
 ## Who it's for
 
@@ -37,7 +37,7 @@ Nothing is sent anywhere. It doesn't call a model, doesn't need a key, and only 
 1. Download this repo: click **Code → Download ZIP** and unzip it (or clone it).
 2. In Chrome, go to `chrome://extensions` (in Edge, `edge://extensions`).
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and choose the unzipped `mini-project-4-main` folder (the one with `manifest.json` in it).
+4. Click **Load unpacked** and choose the unzipped `instagram-ghost-mode-main` folder (the one with `manifest.json` in it).
 5. Pin Ghost Mode from the puzzle-piece menu, open instagram.com, click the 👻 icon, and turn it on.
 
 ## Tests
@@ -75,6 +75,6 @@ The change that came out of it: _TODO: link to the commit_
 **Pick one piece of AI output you did not accept as-is. What did it give you, what did you change, and how did you know it needed changing?**
 
 _TODO: write this in your own words. Facts to use:_
-- _What the agent gave me: the first build (commit [7406f42](https://github.com/alisabhrs/mini-project-4/commit/7406f42)) only blocked likes, comments, follows and story replies, the same list as my wish sentence._
-- _What I changed: I had it also block reposts and unfollows (commit [cc619d6](https://github.com/alisabhrs/mini-project-4/commit/cc619d6))._
-- _How I knew: when I installed it and scrolled Instagram, I realized reposting and unfollowing are just as easy to do by accident, and an accidental unfollow is worse than an accidental like because the person can notice it. Then on edge://extensions the description still said "likes, comments, follows", because the agent changed the code but not `manifest.json`, so I had that fixed too (commit [c972860](https://github.com/alisabhrs/mini-project-4/commit/c972860))._
+- _What the agent gave me: the first build (commit [7406f42](https://github.com/alisabhrs/instagram-ghost-mode/commit/7406f42)) only blocked likes, comments, follows and story replies, the same list as my wish sentence._
+- _What I changed: I had it also block reposts and unfollows (commit [cc619d6](https://github.com/alisabhrs/instagram-ghost-mode/commit/cc619d6))._
+- _How I knew: when I installed it and scrolled Instagram, I realized reposting and unfollowing are just as easy to do by accident, and an accidental unfollow is worse than an accidental like because the person can notice it. Then on edge://extensions the description still said "likes, comments, follows", because the agent changed the code but not `manifest.json`, so I had that fixed too (commit [c972860](https://github.com/alisabhrs/instagram-ghost-mode/commit/c972860))._
